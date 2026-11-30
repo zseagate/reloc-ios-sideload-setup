@@ -1,0 +1,4 @@
+# 运行时产物不入库
+releases/
+data/
+logs/
