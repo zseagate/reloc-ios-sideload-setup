@@ -134,7 +134,24 @@ reloc-ios-sideload-setup/
 
 ---
 
-## 五、免责声明与安全
+## 五、换电脑恢复（仅靠仓库即可）
+
+仓库已**自包含**：内置种子 IPA（`releases/Reloc-1.0.7.ipa`）与图标（`data/icon.png`），上游停更也能恢复。
+
+```bash
+git clone https://github.com/zseagate/reloc-ios-sideload-setup.git
+cd reloc-ios-sideload-setup
+bash scripts/restore.sh     # 优先从上游同步；上游不可用则用种子 IPA 兜底
+bash scripts/serve.sh       # 打印局域网源地址，AltStore/SideStore 添加源
+```
+
+恢复后每 7 天续签提醒：在新电脑的 OpenCode 里，用 `scripts/automation-check.js` 的内容重建同名自动化即可（每 7 天检查上游并提醒）。
+
+> 更快的办法：把原来整台机器的 `Reloc/` 目录拷过去，所有产物（IPA、data、logs、源码快照）原样可用。
+
+---
+
+## 六、免责声明与安全
 
 - **许可证**：Reloc 为 **AGPL-3.0**，本仓库文档与脚本随附 AGPL-3.0；本地自用无碍，对外分发修改版需遵守。
 - **仅限自用**：虚拟定位请勿用于欺诈、作弊等场景，遵守当地法律与平台规则。
@@ -143,7 +160,7 @@ reloc-ios-sideload-setup/
 
 ---
 
-## 六、上游参考
+## 七、上游参考
 
 - Reloc：<https://github.com/Reukix/Reloc>（iOS 虚拟定位）
 - iloader：<https://github.com/nab138/iloader>（一键侧载工具）

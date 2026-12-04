@@ -1,4 +1,5 @@
-# 运行时产物不入库
-releases/
-data/
-logs/
+# 运行时产物不入库，但保留恢复所需的种子
+releases/*
+!releases/Reloc-1.0.7.ipa
+data/*
+!data/icon.png
