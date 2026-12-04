@@ -83,13 +83,16 @@ for tag, info in sorted(manifest.items(), key=lambda kv: kv[1].get("publishedAt"
     })
 
 bundle = next((v.get("bundleIdentifier") for v in manifest.values() if v.get("bundleIdentifier")), "dev.reloc.ios")
+# 图标优先用本地副本：官方仓库停更/删除也不影响源展示
+icon_local = os.path.join(root, "data", "icon.png")
+icon_url = f"{base}/data/icon.png" if os.path.exists(icon_local) else "https://raw.githubusercontent.com/Reukix/Reloc/main/docs/icon.png"
 source = {
     "name": "Reloc 本地更新源",
     "identifier": "local.reloc.source",
     "subtitle": "本机镜像 · 7 天检查",
     "description": "Reloc 的本地镜像更新源，由 scripts/update.sh 自动从 GitHub 同步未签名 IPA，供 AltStore / SideStore 直接安装与续签。",
-    "iconURL": "https://raw.githubusercontent.com/Reukix/Reloc/main/docs/icon.png",
-    "headerURL": "https://raw.githubusercontent.com/Reukix/Reloc/main/docs/icon.png",
+    "iconURL": icon_url,
+    "headerURL": icon_url,
     "website": "https://github.com/Reukix/Reloc",
     "tintColor": "#0A84FF",
     "featuredApps": [bundle],
@@ -99,7 +102,7 @@ source = {
         "developerName": "Reukix",
         "subtitle": "本机虚拟外设定位模拟",
         "localizedDescription": "通过系统 CoreAccessories 建立本机虚拟外设与 iAP2 端点，完成 MFi-v3 鉴权并以 NMEA-0183 报文注入定位。无需外设、无需电脑、无需代理回环。",
-        "iconURL": "https://raw.githubusercontent.com/Reukix/Reloc/main/docs/icon.png",
+        "iconURL": icon_url,
         "tintColor": "#0A84FF",
         "category": "utilities",
         "versions": versions,
