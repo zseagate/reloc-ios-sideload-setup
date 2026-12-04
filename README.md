@@ -149,6 +149,10 @@ bash scripts/serve.sh       # 打印局域网源地址，AltStore/SideStore 添�
 
 > 更快的办法：把原来整台机器的 `Reloc/` 目录拷过去，所有产物（IPA、data、logs、源码快照）原样可用。
 
+> ⚠️ 实测记录（2026-12-04）：上游 v1.0.7 Release 的 IPA 附件已被移除（`assets: []`），
+> 本地镜像/种子 IPA 是当前唯一可用副本。若上游后续在新 Release 重新附上 IPA，
+> `update.sh` 会自动镜像；未附上时以种子兜底。
+
 ---
 
 ## 六、免责声明与安全
